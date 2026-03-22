@@ -1,0 +1,144 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TypeEvenement {
+  COURS
+  DEVOIR
+  PARTIEL
+}
+
+enum JourSemaine {
+  LUNDI
+  MARDI
+  MERCREDI
+  JEUDI
+  VENDREDI
+  SAMEDI
+  DIMANCHE
+}
+
+model Campus {
+  uuid       String         @id @default(uuid()) @db.Uuid
+  nom        String?        @db.VarChar(255)
+  classes    Classe[]
+  evenements EdtEvenement[]
+  annonces   AdAnnonce[]
+
+  @@map("Campus")
+}
+
+model AnneeScolaire {
+  uuid      String     @id @default(uuid()) @db.Uuid
+  nom       String?    @db.VarChar(255)
+  estActif  Boolean?   @map("est_actif")
+  semestres Semestre[]
+
+  @@map("AnneeScolaire")
+}
+
+model Semestre {
+  uuid       String         @id @default(uuid()) @db.Uuid
+  nom        String?        @db.VarChar(255)
+  anneeId    String?        @map("annee_id") @db.Uuid
+  annee      AnneeScolaire? @relation(fields: [anneeId], references: [uuid])
+  evenements EdtEvenement[]
+
+  @@map("Semestre")
+}
+
+model Filiere {
+  uuid    String   @id @default(uuid()) @db.Uuid
+  nom     String?  @db.VarChar(255)
+  sigle   String?  @db.VarChar(50)
+  classes Classe[]
+
+  @@map("Filiere")
+}
+
+model Niveau {
+  uuid    String   @id @default(uuid()) @db.Uuid
+  nom     String?  @db.VarChar(255)
+  code    String?  @db.VarChar(50)
+  classes Classe[]
+
+  @@map("Niveau")
+}
+
+model Classe {
+  uuid       String         @id @default(uuid()) @db.Uuid
+  nom        String?        @db.VarChar(255)
+  filiereId  String?        @map("filiere_id") @db.Uuid
+  niveauId   String?        @map("niveau_id") @db.Uuid
+  campusId   String?        @map("campus_id") @db.Uuid
+  filiere    Filiere?       @relation(fields: [filiereId], references: [uuid])
+  niveau     Niveau?        @relation(fields: [niveauId], references: [uuid])
+  campus     Campus?        @relation(fields: [campusId], references: [uuid])
+  evenements EdtEvenement[]
+
+  @@map("Classe")
+}
+
+model Professeur {
+  uuid       String         @id @default(uuid()) @db.Uuid
+  nom        String?        @db.VarChar(255)
+  evenements EdtEvenement[]
+
+  @@map("Professeur")
+}
+
+model Salle {
+  uuid       String         @id @default(uuid()) @db.Uuid
+  nom        String?        @db.VarChar(255)
+  evenements EdtEvenement[]
+
+  @@map("Salle")
+}
+
+model Matiere {
+  uuid       String         @id @default(uuid()) @db.Uuid
+  nom        String?        @db.VarChar(255)
+  evenements EdtEvenement[]
+
+  @@map("Matieres")
+}
+
+model EdtEvenement {
+  uuid         String        @id @default(uuid()) @db.Uuid
+  dateHeure    DateTime?     @map("date_heure") @db.Timestamp(6)
+  jourSemaine  JourSemaine?  @map("jour_semaine")
+  heureDebut   String?       @map("heure_debut") @db.VarChar(10)
+  heureFin     String?       @map("heure_fin") @db.VarChar(10)
+  dureeMinutes Int?          @map("duree_minutes")
+  type         TypeEvenement?
+  campusId     String?       @map("campus_id") @db.Uuid
+  semestreId   String?       @map("semestre_id") @db.Uuid
+  classeId     String?       @map("classe_id") @db.Uuid
+  salleId      String?       @map("salle_id") @db.Uuid
+  matiereId    String?       @map("matiere_id") @db.Uuid
+  professeurId String?       @map("professeur_id") @db.Uuid
+  campus       Campus?       @relation(fields: [campusId], references: [uuid])
+  semestre     Semestre?     @relation(fields: [semestreId], references: [uuid])
+  classe       Classe?       @relation(fields: [classeId], references: [uuid])
+  salle        Salle?        @relation(fields: [salleId], references: [uuid])
+  matiere      Matiere?      @relation(fields: [matiereId], references: [uuid])
+  professeur   Professeur?   @relation(fields: [professeurId], references: [uuid])
+
+  @@map("EDT_Table")
+}
+
+model AdAnnonce {
+  uuid        String    @id @default(uuid()) @db.Uuid
+  titre       String?   @db.VarChar(255)
+  description String?
+  imageUrl    String?   @map("image_url") @db.VarChar(255)
+  publishAt   DateTime? @map("publish_at") @db.Timestamp(6)
+  campusId    String?   @map("campus_id") @db.Uuid
+  campus      Campus?   @relation(fields: [campusId], references: [uuid])
+
+  @@map("AD_Table")
+}

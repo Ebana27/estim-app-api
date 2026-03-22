@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ESTIM</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --danger: #dc2626;
+            --success: #16a34a;
+            --bg-main: #f8fafc;
+            --bg-sidebar: #1e293b;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 8px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background-color: var(--bg-sidebar);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .nav-item {
+            padding: 12px 20px;
+            margin-bottom: 8px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            color: #cbd5e1;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-item.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px 40px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.1s, background 0.2s;
+        }
+
+        .btn:active { transform: scale(0.98); }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover { background-color: var(--primary-dark); }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+        }
+        
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        /* Cards / Tables */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-blue { background: #dbeafe; color: #1e40af; }
+        .badge-green { background: #dcfce7; color: #166534; }
+        .badge-red { background: #fee2e2; color: #991b1b; }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: translateY(-20px);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal h2 {
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Hidden utility */
+        .hidden { display: none; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar { width: 70px; padding: 10px; }
+            .logo { font-size: 1rem; text-align: center; }
+            .nav-item span { display: none; }
+            .main-content { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">ESTIM Admin</div>
+        <nav>
+            <div class="nav-item active" data-view="dashboard" onclick="navigate('dashboard')">
+                <span>📊</span> <span>Dashboard</span>
+            </div>
+            <div class="nav-item" data-view="annonces" onclick="navigate('annonces')">
+                <span>📢</span> <span>Annonces</span>
+            </div>
+            <div class="nav-item" data-view="edt" onclick="navigate('edt')">
+                <span>🗓️</span> <span>Emploi du temps</span>
+            </div>
+            <div class="nav-item" data-view="ressources" onclick="navigate('ressources')">
+                <span>🏫</span> <span>Ressources</span>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Section Dashboard -->
+        <section id="view-dashboard">
+            <div class="header">
+                <h1>Tableau de bord</h1>
+            </div>
+            <div class="card">
+                <h3>Bienvenue</h3>
+                <p>Sélectionnez une section dans le menu latéral pour gérer les données.</p>
+            </div>
+        </section>
+
+        <!-- Section Annonces -->
+        <section id="view-annonces" class="hidden">
+            <div class="header">
+                <h1>Gestion des Annonces</h1>
+                <button class="btn btn-primary" onclick="openModal('annonce')">+ Nouvelle Annonce</button>
+            </div>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Titre</th>
+                            <th>Description</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="annonces-table">
+                        <!-- Rempli par JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section EDT -->
+        <section id="view-edt" class="hidden">
+            <div class="header">
+                <h1>Emploi du temps</h1>
+                <button class="btn btn-primary" onclick="openModal('edt')">+ Ajouter Événement</button>
+            </div>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Jour/Date</th>
+                            <th>Heure</th>
+                            <th>Matière / Classe</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="edt-table">
+                        <!-- Rempli par JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section Ressources -->
+        <section id="view-ressources" class="hidden">
+            <div class="header">
+                <h1>Ressources & Configuration</h1>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <!-- Salles -->
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                        <h3>Salles</h3>
+                        <button class="btn btn-secondary btn-small" onclick="openModal('salle')">Ajouter</button>
+                    </div>
+                    <ul id="list-salles" style="list-style:none;"></ul>
+                </div>
+
+                <!-- Professeurs -->
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                        <h3>Professeurs</h3>
+                        <button class="btn btn-secondary btn-small" onclick="openModal('professeur')">Ajouter</button>
+                    </div>
+                    <ul id="list-professeurs" style="list-style:none;"></ul>
+                </div>
+
+                <!-- Matières -->
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                        <h3>Matières</h3>
+                        <button class="btn btn-secondary btn-small" onclick="openModal('matiere')">Ajouter</button>
+                    </div>
+                    <ul id="list-matieres" style="list-style:none;"></ul>
+                </div>
+                
+                <!-- Campus -->
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                        <h3>Campus</h3>
+                        <button class="btn btn-secondary btn-small" onclick="openModal('campus')">Ajouter</button>
+                    </div>
+                    <ul id="list-campus" style="list-style:none;"></ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Container -->
+    <div id="modal-overlay" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h2 id="modal-title">Titre</h2>
+            <form id="modal-form">
+                <!-- Contenu dynamique du formulaire -->
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Configuration de l'API
+        const API_URL = 'http://localhost:3000';
+        
+        // État de l'application
+        const state = {
+            annonces: [],
+            edt: [],
+            salles: [],
+            professeurs: [],
+            matieres: [],
+            campus: []
+        };
+
+        // --- Navigation ---
+        function navigate(viewName) {
+            // Masquer tout
+            document.querySelectorAll('main > section').forEach(el => el.classList.add('hidden'));
+            // Afficher la vue
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+            
+            // Active state sidebar
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.querySelector(`.nav-item[data-view="${viewName}"]`).classList.add('active');
+
+            // Charger les données si nécessaire
+            if (viewName === 'annonces') fetchAnnonces();
+            if (viewName === 'edt') fetchEdt();
+            if (viewName === 'ressources') fetchRessources();
+        }
+
+        // --- Récupération des données (GET) ---
+
+        async function fetchAnnonces() {
+            try {
+                const res = await fetch(`${API_URL}/ad`);
+                const data = await res.json();
+                if (data.ok) {
+                    state.annonces = data.data;
+                    renderAnnonces();
+                }
+            } catch (e) { console.error("Erreur Annonces:", e); }
+        }
+
+        async function fetchEdt() {
+            try {
+                // On récupère tout pour l'admin, ou /edt/week pour la vue semaine
+                const res = await fetch(`${API_URL}/edt`); 
+                const data = await res.json();
+                if (data.ok) {
+                    state.edt = data.data;
+                    renderEdt();
+                }
+            } catch (e) { console.error("Erreur EDT:", e); }
+        }
+
+        async function fetchRessources() {
+            try {
+                // Requêtes parallèles
+                const [resSalles, resProfs, resMat, resCampus] = await Promise.all([
+                    fetch(`${API_URL}/salles`),
+                    fetch(`${API_URL}/professeurs`),
+                    fetch(`${API_URL}/matieres`),
+                    fetch(`${API_URL}/campus`)
+                ]);
+
+                const dSalles = await resSalles.json();
+                const dProfs = await resProfs.json();
+                const dMat = await resMat.json();
+                const dCampus = await resCampus.json();
+
+                if (dSalles.ok) state.salles = dSalles.data;
+                if (dProfs.ok) state.professeurs = dProfs.data;
+                if (dMat.ok) state.matieres = dMat.data;
+                if (dCampus.ok) state.campus = dCampus.data;
+
+                renderRessources();
+            } catch (e) { console.error("Erreur Ressources:", e); }
+        }
+
+        // --- Rendu HTML ---
+
+        function renderAnnonces() {
+            const tbody = document.getElementById('annonces-table');
+            tbody.innerHTML = state.annonces.map(a => `
+                <tr>
+                    <td><strong>${a.titre}</strong></td>
+                    <td>${a.description ? a.description.substring(0, 50) + '...' : '-'}</td>
+                    <td>${new Date(a.publishAt).toLocaleDateString()}</td>
+                    <td>
+                        <button class="btn btn-secondary btn-small" onclick="deleteItem('ad', '${a.uuid}')">Supprimer</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderEdt() {
+            const tbody = document.getElementById('edt-table');
+            tbody.innerHTML = state.edt.map(e => {
+                const typeClass = e.type === 'COURS' ? 'badge-blue' : (e.type === 'DEVOIR' ? 'badge-red' : 'badge-green');
+                const dateStr = e.dateHeure ? new Date(e.dateHeure).toLocaleDateString() : e.jourSemaine;
+                return `
+                <tr>
+                    <td><span class="badge ${typeClass}">${e.type}</span></td>
+                    <td>${dateStr}</td>
+                    <td>${e.heureDebut || '?'} - ${e.heureFin || '?'}</td>
+                    <td>${e.matiereId || 'N/A'}</td> <!-- Idéalement faire un join pour avoir le nom -->
+                    <td>
+                        <button class="btn btn-danger btn-small" onclick="deleteItem('edt', '${e.uuid}')">Supprimer</button>
+                    </td>
+                </tr>
+            `}).join('');
+        }
+
+        function renderRessources() {
+            ['salles', 'professeurs', 'matieres', 'campus'].forEach(key => {
+                const list = document.getElementById(`list-${key}`);
+                if (state[key].length === 0) {
+                    list.innerHTML = "<li style='color:var(--text-muted); font-size:0.9rem;'>Aucun élément</li>";
+                } else {
+                    list.innerHTML = state[key].map(item => `
+                        <li style="padding:8px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between;">
+                            <span>${item.nom}</span>
+                            <span style="color:var(--text-muted); font-size:0.8rem;">${item.uuid.substring(0,5)}...</span>
+                        </li>
+                    `).join('');
+                }
+            });
+        }
+
+        // --- Modals & Actions ---
+
+        function openModal(type) {
+            const overlay = document.getElementById('modal-overlay');
+            const title = document.getElementById('modal-title');
+            const form = document.getElementById('modal-form');
+
+            // Réinitialiser
+            form.innerHTML = '';
+            form.onsubmit = (e) => handleSubmit(e, type);
+
+            if (type === 'annonce') {
+                title.textContent = "Nouvelle Annonce";
+                form.innerHTML = `
+                    <div class="form-group"><label>Titre</label><input name="titre" class="form-control" required></div>
+                    <div class="form-group"><label>Description</label><textarea name="description" class="form-control"></textarea></div>
+                    <div class="form-group"><label>URL Image</label><input name="imageUrl" class="form-control"></div>
+                `;
+            } else if (type === 'edt') {
+                // Pour créer un EDT, on a besoin des IDs des ressources. 
+                // Pour simplifier, je mets des inputs texte pour les UUIDs, mais l'idéal serait des <select>
+                title.textContent = "Nouvel Événement";
+                form.innerHTML = `
+                    <div class="form-group"><label>Type</label>
+                        <select name="type" class="form-control">
+                            <option value="COURS">COURS</option>
+                            <option value="DEVOIR">DEVOIR</option>
+                            <option value="PARTIEL">PARTIEL</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Jour (LUNDI...DIMANCHE)</label><input name="jourSemaine" class="form-control" placeholder="ex: LUNDI"></div>
+                    <div class="form-group"><label>Ou Date précise (YYYY-MM-DD)</label><input name="dateHeure" type="date" class="form-control"></div>
+                    <div class="form-group"><label>Heure Début (HH:MM)</label><input name="heureDebut" class="form-control" placeholder="08:00"></div>
+                    <div class="form-group"><label>Heure Fin (HH:MM)</label><input name="heureFin" class="form-control" placeholder="10:00"></div>
+                    <hr>
+                    <p style="font-size:0.85rem; color:var(--text-muted);">UUIDs des ressources (copier depuis la section Ressources)</p>
+                    <div class="form-group"><label>Salle ID</label><input name="salleId" class="form-control"></div>
+                    <div class="form-group"><label>Professeur ID</label><input name="professeurId" class="form-control"></div>
+                    <div class="form-group"><label>Matière ID</label><input name="matiereId" class="form-control"></div>
+                `;
+            } else if (type === 'salle' || type === 'professeur' || type === 'matiere' || type === 'campus') {
+                title.textContent = `Ajouter ${type.charAt(0).toUpperCase() + type.slice(1)}`;
+                form.innerHTML = `
+                    <div class="form-group"><label>Nom</label><input name="nom" class="form-control" required></div>
+                `;
+            }
+
+            overlay.classList.add('active');
+        }
+
+        function closeModal(event) {
+            if (event.target.id === 'modal-overlay') {
+                document.getElementById('modal-overlay').classList.remove('active');
+            }
+        }
+        
+        // Force close for cancel button or success
+        function forceCloseModal() {
+             document.getElementById('modal-overlay').classList.remove('active');
+        }
+
+        async function handleSubmit(e, type) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+
+            // Nettoyage des champs vides (null au lieu de chaine vide pour UUIDs)
+            Object.keys(data).forEach(k => {
+                if (data[k] === '') delete data[k];
+            });
+
+            let url = '';
+            if (type === 'annonce') url = `${API_URL}/ad/add`;
+            else if (type === 'edt') url = `${API_URL}/edt/add`;
+            else if (type === 'salle') url = `${API_URL}/salles/add`;
+            else if (type === 'professeur') url = `${API_URL}/professeurs/add`;
+            else if (type === 'matiere') url = `${API_URL}/matieres/add`;
+            else if (type === 'campus') url = `${API_URL}/campus/add`;
+
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                
+                if (result.ok) {
+                    alert('Succès !');
+                    forceCloseModal();
+                    // Refresh view
+                    if (type === 'annonce') fetchAnnonces();
+                    if (type === 'edt') fetchEdt();
+                    if (['salle', 'professeur', 'matiere', 'campus'].includes(type)) fetchRessources();
+                } else {
+                    alert('Erreur: ' + (result.error || JSON.stringify(result)));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Erreur de connexion au serveur');
+            }
+        }
+
+        async function deleteItem(type, id) {
+            if (!confirm('Supprimer cet élément ?')) return;
+            
+            let url = '';
+            if (type === 'ad') url = `${API_URL}/ad/delete/${id}`;
+            if (type === 'edt') url = `${API_URL}/edt/delete/${id}`;
+
+            try {
+                const res = await fetch(url, { method: 'DELETE' });
+                const result = await res.json();
+                if (result.ok) {
+                    alert('Supprimé');
+                    if (type === 'ad') fetchAnnonces();
+                    if (type === 'edt') fetchEdt();
+                } else {
+                    alert('Erreur suppression');
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+    </script>
+</body>
+</html>

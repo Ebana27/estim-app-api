@@ -1,0 +1,211 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.8.2
+2 info using node@v20.20.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\plame\Documents\Project\estim-app\backend\estim-app-api\.npmrc
+5 silly config load:file:C:\Users\plame\.npmrc
+6 silly config load:file:C:\Users\plame\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install
+8 verbose argv "install" "--legacy-peer-deps" "--no-audit" "--no-fund"
+9 verbose logfile logs-max:10 dir:C:\Users\plame\Documents\Project\estim-app\backend\estim-app-api\.npm-cache\_logs\2026-03-13T14_36_59_393Z-
+10 verbose logfile C:\Users\plame\Documents\Project\estim-app\backend\estim-app-api\.npm-cache\_logs\2026-03-13T14_36_59_393Z-debug-0.log
+11 silly packumentCache heap:2197815296 maxSize:549453824 maxEntrySize:274726912
+12 silly logfile done cleaning log files
+13 silly idealTree buildDeps
+14 silly fetch manifest @tiptap/extension-blockquote@2.1.13
+15 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-blockquote cache-miss
+16 verbose shrinkwrap failed to load node_modules/.package-lock.json out of date, updated: node_modules
+17 http fetch GET 200 https://registry.npmjs.org/@tiptap%2fextension-blockquote 5257ms (cache miss)
+18 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-blockquote set size:undefined disposed:false
+19 silly fetch manifest @tiptap/extension-bold@2.1.13
+20 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-bold cache-miss
+21 http fetch GET 200 https://registry.npmjs.org/npm 6784ms
+22 http fetch GET 200 https://registry.npmjs.org/@tiptap%2fextension-bold 828ms (cache miss)
+23 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-bold set size:undefined disposed:false
+24 silly fetch manifest @tiptap/extension-bullet-list@2.1.13
+25 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-bullet-list cache-miss
+26 http fetch GET 200 https://registry.npmjs.org/@tiptap%2fextension-bullet-list 1048ms (cache miss)
+27 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-bullet-list set size:undefined disposed:false
+28 silly fetch manifest @tiptap/extension-code-block@2.1.13
+29 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-code-block cache-miss
+30 http fetch GET 200 https://registry.npmjs.org/@tiptap%2fextension-code-block 638ms (cache miss)
+31 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-code-block set size:undefined disposed:false
+32 silly fetch manifest @tiptap/extension-dropcursor@2.1.13
+33 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-dropcursor cache-miss
+34 http fetch GET 200 https://registry.npmjs.org/@tiptap%2fextension-dropcursor 1295ms (cache miss)
+35 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-dropcursor set size:undefined disposed:false
+36 silly fetch manifest @tiptap/extension-gapcursor@2.1.13
+37 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-gapcursor cache-miss
+38 http fetch GET 200 https://registry.npmjs.org/@tiptap%2fextension-gapcursor 2236ms (cache miss)
+39 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-gapcursor set size:undefined disposed:false
+40 silly fetch manifest @tiptap/extension-hard-break@2.1.13
+41 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-hard-break cache-miss
+42 http fetch GET 200 https://registry.npmjs.org/@tiptap%2fextension-hard-break 1367ms (cache miss)
+43 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-hard-break set size:undefined disposed:false
+44 silly fetch manifest @tiptap/extension-history@2.1.13
+45 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-history cache-miss
+46 http fetch GET 200 https://registry.npmjs.org/@tiptap%2fextension-history 903ms (cache miss)
+47 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-history set size:undefined disposed:false
+48 silly fetch manifest @tiptap/extension-horizontal-rule@2.1.13
+49 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-horizontal-rule cache-miss
+50 http fetch GET 200 https://registry.npmjs.org/@tiptap%2fextension-horizontal-rule 976ms (cache miss)
+51 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-horizontal-rule set size:undefined disposed:false
+52 silly fetch manifest @tiptap/extension-italic@2.1.13
+53 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-italic cache-miss
+54 http fetch GET 200 https://registry.npmjs.org/@tiptap%2fextension-italic 1858ms (cache miss)
+55 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-italic set size:undefined disposed:false
+56 silly fetch manifest @tiptap/extension-list-item@2.1.13
+57 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-list-item cache-miss
+58 http fetch GET 200 https://registry.npmjs.org/@tiptap%2fextension-list-item 1216ms (cache miss)
+59 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-list-item set size:undefined disposed:false
+60 silly fetch manifest @tiptap/extension-ordered-list@2.1.13
+61 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-ordered-list cache-miss
+62 http fetch GET 200 https://registry.npmjs.org/@tiptap%2fextension-ordered-list 4309ms (cache miss)
+63 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-ordered-list set size:undefined disposed:false
+64 silly fetch manifest @tiptap/extension-paragraph@2.1.13
+65 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-paragraph cache-miss
+66 http fetch GET 200 https://registry.npmjs.org/@tiptap%2fextension-paragraph 1386ms (cache miss)
+67 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-paragraph set size:undefined disposed:false
+68 silly fetch manifest @tiptap/extension-strike@2.1.13
+69 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-strike cache-miss
+70 http fetch GET 200 https://registry.npmjs.org/@tiptap%2fextension-strike 1635ms (cache miss)
+71 silly packumentCache full:https://registry.npmjs.org/@tiptap%2fextension-strike set size:undefined disposed:false
+72 silly placeDep node_modules/@tiptap/starter-kit @tiptap/extension-blockquote@2.1.13 OK for: @tiptap/starter-kit@2.1.13 want: 2.1.13
+73 silly placeDep node_modules/@tiptap/starter-kit @tiptap/extension-bold@2.1.13 OK for: @tiptap/starter-kit@2.1.13 want: 2.1.13
+74 silly placeDep node_modules/@tiptap/starter-kit @tiptap/extension-bullet-list@2.1.13 OK for: @tiptap/starter-kit@2.1.13 want: 2.1.13
+75 silly placeDep node_modules/@tiptap/starter-kit @tiptap/extension-code-block@2.1.13 OK for: @tiptap/starter-kit@2.1.13 want: 2.1.13
+76 silly placeDep node_modules/@tiptap/starter-kit @tiptap/extension-dropcursor@2.1.13 OK for: @tiptap/starter-kit@2.1.13 want: 2.1.13
+77 silly placeDep node_modules/@tiptap/starter-kit @tiptap/extension-gapcursor@2.1.13 OK for: @tiptap/starter-kit@2.1.13 want: 2.1.13
+78 silly placeDep node_modules/@tiptap/starter-kit @tiptap/extension-hard-break@2.1.13 OK for: @tiptap/starter-kit@2.1.13 want: 2.1.13
+79 silly placeDep node_modules/@tiptap/starter-kit @tiptap/extension-history@2.1.13 OK for: @tiptap/starter-kit@2.1.13 want: 2.1.13
+80 silly placeDep node_modules/@tiptap/starter-kit @tiptap/extension-horizontal-rule@2.1.13 OK for: @tiptap/starter-kit@2.1.13 want: 2.1.13
+81 silly placeDep node_modules/@tiptap/starter-kit @tiptap/extension-italic@2.1.13 OK for: @tiptap/starter-kit@2.1.13 want: 2.1.13
+82 silly placeDep node_modules/@tiptap/starter-kit @tiptap/extension-list-item@2.1.13 OK for: @tiptap/starter-kit@2.1.13 want: 2.1.13
+83 silly placeDep node_modules/@tiptap/starter-kit @tiptap/extension-ordered-list@2.1.13 OK for: @tiptap/starter-kit@2.1.13 want: 2.1.13
+84 silly placeDep node_modules/@tiptap/starter-kit @tiptap/extension-paragraph@2.1.13 OK for: @tiptap/starter-kit@2.1.13 want: 2.1.13
+85 silly placeDep node_modules/@tiptap/starter-kit @tiptap/extension-strike@2.1.13 OK for: @tiptap/starter-kit@2.1.13 want: 2.1.13
+86 silly reify mark retired [
+86 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-blockquote'
+86 silly reify ]
+87 silly reify mark retired [
+87 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-bold'
+87 silly reify ]
+88 silly reify mark retired [
+88 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-bullet-list'
+88 silly reify ]
+89 silly reify mark retired [
+89 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-code-block'
+89 silly reify ]
+90 silly reify mark retired [
+90 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-dropcursor'
+90 silly reify ]
+91 silly reify mark retired [
+91 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-gapcursor'
+91 silly reify ]
+92 silly reify mark retired [
+92 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-hard-break'
+92 silly reify ]
+93 silly reify mark retired [
+93 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-history'
+93 silly reify ]
+94 silly reify mark retired [
+94 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-horizontal-rule'
+94 silly reify ]
+95 silly reify mark retired [
+95 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-italic'
+95 silly reify ]
+96 silly reify mark retired [
+96 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-list-item'
+96 silly reify ]
+97 silly reify mark retired [
+97 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-ordered-list'
+97 silly reify ]
+98 silly reify mark retired [
+98 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-paragraph'
+98 silly reify ]
+99 silly reify mark retired [
+99 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-strike'
+99 silly reify ]
+100 silly reify moves {
+100 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-blockquote': 'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\.extension-blockquote-hh2w4Xz8',
+100 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-bold': 'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\.extension-bold-1jWpPUqZ',
+100 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-bullet-list': 'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\.extension-bullet-list-9ALAMCeC',
+100 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-code-block': 'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\.extension-code-block-KrxoN03O',
+100 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-dropcursor': 'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\.extension-dropcursor-yyNd1TuZ',
+100 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-gapcursor': 'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\.extension-gapcursor-YU3byVoW',
+100 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-hard-break': 'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\.extension-hard-break-t2Jy04Us',
+100 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-history': 'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\.extension-history-uvcatLCo',
+100 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-horizontal-rule': 'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\.extension-horizontal-rule-k5noFmJE',
+100 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-italic': 'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\.extension-italic-iqzkmWpE',
+100 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-list-item': 'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\.extension-list-item-05YUcXNq',
+100 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-ordered-list': 'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\.extension-ordered-list-vh1Dr046',
+100 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-paragraph': 'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\.extension-paragraph-mxeWrMI1',
+100 silly reify   'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\extension-strike': 'C:\\Users\\plame\\Documents\\Project\\estim-app\\backend\\estim-app-api\\node_modules\\@tiptap\\.extension-strike-Dlmct6m5'
+100 silly reify }
+101 silly tarball no local data for @tiptap/extension-strike@https://registry.npmjs.org/@tiptap/extension-strike/-/extension-strike-2.1.13.tgz. Extracting by manifest.
+102 silly tarball no local data for @tiptap/extension-paragraph@https://registry.npmjs.org/@tiptap/extension-paragraph/-/extension-paragraph-2.1.13.tgz. Extracting by manifest.
+103 silly tarball no local data for @tiptap/extension-ordered-list@https://registry.npmjs.org/@tiptap/extension-ordered-list/-/extension-ordered-list-2.1.13.tgz. Extracting by manifest.
+104 silly tarball no local data for @tiptap/extension-list-item@https://registry.npmjs.org/@tiptap/extension-list-item/-/extension-list-item-2.1.13.tgz. Extracting by manifest.
+105 silly tarball no local data for @tiptap/extension-italic@https://registry.npmjs.org/@tiptap/extension-italic/-/extension-italic-2.1.13.tgz. Extracting by manifest.
+106 silly tarball no local data for @tiptap/extension-horizontal-rule@https://registry.npmjs.org/@tiptap/extension-horizontal-rule/-/extension-horizontal-rule-2.1.13.tgz. Extracting by manifest.
+107 silly tarball no local data for @tiptap/extension-history@https://registry.npmjs.org/@tiptap/extension-history/-/extension-history-2.1.13.tgz. Extracting by manifest.
+108 silly tarball no local data for @tiptap/extension-hard-break@https://registry.npmjs.org/@tiptap/extension-hard-break/-/extension-hard-break-2.1.13.tgz. Extracting by manifest.
+109 silly tarball no local data for @tiptap/extension-gapcursor@https://registry.npmjs.org/@tiptap/extension-gapcursor/-/extension-gapcursor-2.1.13.tgz. Extracting by manifest.
+110 silly tarball no local data for @tiptap/extension-dropcursor@https://registry.npmjs.org/@tiptap/extension-dropcursor/-/extension-dropcursor-2.1.13.tgz. Extracting by manifest.
+111 silly tarball no local data for @tiptap/extension-code-block@https://registry.npmjs.org/@tiptap/extension-code-block/-/extension-code-block-2.1.13.tgz. Extracting by manifest.
+112 silly tarball no local data for @tiptap/extension-bullet-list@https://registry.npmjs.org/@tiptap/extension-bullet-list/-/extension-bullet-list-2.1.13.tgz. Extracting by manifest.
+113 silly tarball no local data for @tiptap/extension-bold@https://registry.npmjs.org/@tiptap/extension-bold/-/extension-bold-2.1.13.tgz. Extracting by manifest.
+114 silly tarball no local data for @tiptap/extension-blockquote@https://registry.npmjs.org/@tiptap/extension-blockquote/-/extension-blockquote-2.1.13.tgz. Extracting by manifest.
+115 http fetch GET 200 https://registry.npmjs.org/@tiptap/extension-strike/-/extension-strike-2.1.13.tgz 1704ms (cache miss)
+116 http fetch GET 200 https://registry.npmjs.org/@tiptap/extension-paragraph/-/extension-paragraph-2.1.13.tgz 1707ms (cache miss)
+117 http fetch GET 200 https://registry.npmjs.org/@tiptap/extension-dropcursor/-/extension-dropcursor-2.1.13.tgz 3054ms (cache miss)
+118 http fetch GET 200 https://registry.npmjs.org/@tiptap/extension-history/-/extension-history-2.1.13.tgz 3219ms (cache miss)
+119 http fetch GET 200 https://registry.npmjs.org/@tiptap/extension-bold/-/extension-bold-2.1.13.tgz 3576ms (cache miss)
+120 http fetch GET 200 https://registry.npmjs.org/@tiptap/extension-bullet-list/-/extension-bullet-list-2.1.13.tgz 4064ms (cache miss)
+121 http fetch GET 200 https://registry.npmjs.org/@tiptap/extension-horizontal-rule/-/extension-horizontal-rule-2.1.13.tgz 4099ms (cache miss)
+122 http fetch GET 200 https://registry.npmjs.org/@tiptap/extension-list-item/-/extension-list-item-2.1.13.tgz 4739ms (cache miss)
+123 http fetch GET 200 https://registry.npmjs.org/@tiptap/extension-italic/-/extension-italic-2.1.13.tgz 4853ms (cache miss)
+124 http fetch GET 200 https://registry.npmjs.org/@tiptap/extension-hard-break/-/extension-hard-break-2.1.13.tgz 6905ms (cache miss)
+125 http fetch GET 200 https://registry.npmjs.org/@tiptap/extension-blockquote/-/extension-blockquote-2.1.13.tgz 6891ms (cache miss)
+126 http fetch GET 200 https://registry.npmjs.org/@tiptap/extension-code-block/-/extension-code-block-2.1.13.tgz 6954ms (cache miss)
+127 http fetch GET 200 https://registry.npmjs.org/@tiptap/extension-gapcursor/-/extension-gapcursor-2.1.13.tgz 7063ms (cache miss)
+128 http fetch GET 200 https://registry.npmjs.org/@tiptap/extension-ordered-list/-/extension-ordered-list-2.1.13.tgz 7092ms (cache miss)
+129 silly ADD node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-strike
+130 silly ADD node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-paragraph
+131 silly ADD node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-ordered-list
+132 silly ADD node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-list-item
+133 silly ADD node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-italic
+134 silly ADD node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-horizontal-rule
+135 silly ADD node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-history
+136 silly ADD node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-hard-break
+137 silly ADD node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-gapcursor
+138 silly ADD node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-dropcursor
+139 silly ADD node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-code-block
+140 silly ADD node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-bullet-list
+141 silly ADD node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-bold
+142 silly ADD node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-blockquote
+143 silly REMOVE node_modules/@tiptap/extension-strike
+144 silly REMOVE node_modules/@tiptap/extension-paragraph
+145 silly REMOVE node_modules/@tiptap/extension-ordered-list
+146 silly REMOVE node_modules/@tiptap/extension-list-item
+147 silly REMOVE node_modules/@tiptap/extension-italic
+148 silly REMOVE node_modules/@tiptap/extension-horizontal-rule
+149 silly REMOVE node_modules/@tiptap/extension-history
+150 silly REMOVE node_modules/@tiptap/extension-hard-break
+151 silly REMOVE node_modules/@tiptap/extension-gapcursor
+152 silly REMOVE node_modules/@tiptap/extension-dropcursor
+153 silly REMOVE node_modules/@tiptap/extension-code-block
+154 silly REMOVE node_modules/@tiptap/extension-bullet-list
+155 silly REMOVE node_modules/@tiptap/extension-bold
+156 silly REMOVE node_modules/@tiptap/extension-blockquote
+157 verbose cwd C:\Users\plame\Documents\Project\estim-app\backend\estim-app-api
+158 verbose os Windows_NT 10.0.19045
+159 verbose node v20.20.0
+160 verbose npm  v10.8.2
+161 notice
+161 notice New major version of npm available! 10.8.2 -> 11.11.1
+161 notice Changelog: https://github.com/npm/cli/releases/tag/v11.11.1
+161 notice To update run: npm install -g npm@11.11.1
+161 notice  { force: true, [Symbol(proc-log.meta)]: true }
+162 verbose exit 0
+163 info ok

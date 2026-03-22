@@ -1,0 +1,121 @@
+:root {
+  --estim-bg: #f7f1dc;
+  --estim-ink: #1f2a24;
+  --estim-muted: #6f7a72;
+  --estim-primary: #2e7d32;
+  --estim-primary-dark: #1f5f24;
+  --estim-accent: #caa84a;
+  --estim-panel: #ffffff;
+  --estim-border: #e6e0c7;
+}
+
+body,
+.adminjs_App,
+#app {
+  font-family: "Poppins", "Segoe UI", system-ui, sans-serif;
+  background: var(--estim-bg) !important;
+  color: var(--estim-ink) !important;
+}
+
+.adminjs_Header,
+.adminjs_TopBar,
+.adminjs_Box,
+.adminjs_Section,
+.adminjs_Card {
+  background: var(--estim-panel) !important;
+  border-bottom: 1px solid var(--estim-border) !important;
+}
+
+.adminjs_Sidebar,
+.adminjs_Drawer {
+  background: #123b2a !important;
+  color: #f7f1dc !important;
+  border-right: 1px solid #0f2f22;
+}
+
+.adminjs_Sidebar * {
+  color: inherit !important;
+}
+
+.adminjs_Sidebar .adminjs_SidebarLink--active,
+.adminjs_Sidebar .adminjs_SidebarLink--active:hover {
+  background: #184a35 !important;
+  border-left: 3px solid var(--estim-accent);
+}
+
+.adminjs_Sidebar .adminjs_SidebarLink:hover {
+  background: #153f2f !important;
+}
+
+.adminjs_Button,
+.adminjs_ButtonGroup .adminjs_Button {
+  border-radius: 10px !important;
+  font-weight: 600;
+}
+
+.adminjs_Button--primary,
+.adminjs_Button--primary:active,
+.adminjs_Button--primary:focus {
+  background: var(--estim-primary) !important;
+  border-color: var(--estim-primary) !important;
+  color: #fff !important;
+}
+
+.adminjs_Button--primary:hover {
+  background: var(--estim-primary-dark) !important;
+  border-color: var(--estim-primary-dark) !important;
+}
+
+.adminjs_Button--secondary {
+  border-color: var(--estim-primary) !important;
+  color: var(--estim-primary) !important;
+}
+
+.adminjs_Table,
+.adminjs_TableCell,
+.adminjs_TableHead {
+  border-color: var(--estim-border) !important;
+}
+
+.adminjs_Table thead th {
+  color: var(--estim-muted) !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.adminjs_Table tbody td {
+  color: var(--estim-ink) !important;
+}
+
+.adminjs_Label {
+  color: var(--estim-muted) !important;
+}
+
+.adminjs_Input,
+.adminjs_Select,
+.adminjs_TextArea,
+.adminjs_DatePicker {
+  border-radius: 10px !important;
+  border-color: var(--estim-border) !important;
+  background: #fff !important;
+}
+
+.adminjs_Input:focus,
+.adminjs_Select:focus,
+.adminjs_TextArea:focus,
+.adminjs_DatePicker:focus {
+  border-color: var(--estim-primary) !important;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.18) !important;
+}
+
+.adminjs_H1,
+.adminjs_H2,
+.adminjs_H3 {
+  color: var(--estim-ink) !important;
+}
+
+.adminjs_Badge {
+  background: var(--estim-accent) !important;
+  color: #1f2a24 !important;
+}
