@@ -1,8 +1,18 @@
-import { config as dotenvConfig } from "dotenv";
+// Import conditionnel de dotenv seulement si on est en Node.js
+let dotenvConfig;
+if (typeof process !== 'undefined' && process.env) {
+  const dotenv = await import("dotenv");
+  dotenvConfig = dotenv.config;
+}
 
 let loaded = false;
 
 export function loadLocalEnv() {
+  // Ne charger dotenv que si on est dans un environnement Node.js (pas Worker)
+  if (typeof process === 'undefined' || !process.env || !dotenvConfig) {
+    return;
+  }
+
   if (loaded) {
     return;
   }

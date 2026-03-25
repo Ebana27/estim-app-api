@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { Readable } from "node:stream";
 import { app } from "./app.js";
 import { adminApp } from "./admin.js";
-import { closeNodePrisma } from "./db.js";
+import { closeNodePrisma } from "./db/node.js";
 import { loadLocalEnv } from "./env.js";
 
 loadLocalEnv();
@@ -55,7 +55,11 @@ server.use(async (req, res) => {
       duplex: "half",
     });
 
-    const response = await app.fetch(request);
+    const response = await app.fetch(
+      request,
+      { DATABASE_URL: process.env.DATABASE_URL },
+      {},
+    );
 
     res.status(response.status);
     response.headers.forEach((value, key) => {

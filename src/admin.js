@@ -4,7 +4,7 @@ import AdminJSExpress from '@adminjs/express';
 import { Database, Resource } from '@adminjs/prisma';
 import express from 'express';
 import session from 'express-session';
-import { getNodePrisma } from "./db.js";
+import { getNodePrisma } from "./db/node.js";
 import PrismaPkg from "@prisma/client";
 import { randomUUID } from "crypto";
 import path from "node:path";
@@ -14,6 +14,7 @@ import { loadLocalEnv } from "./env.js";
 // 1. On enregistre l'adaptateur Prisma pour qu'AdminJS comprenne vos modèles
 AdminJS.registerAdapter({ Database, Resource });
 
+loadLocalEnv();
 const prisma = getNodePrisma();
 const { Prisma } = PrismaPkg;
 
@@ -32,7 +33,6 @@ const __dirname = path.dirname(__filename);
 const adminCssPath = path.join(__dirname, "admin.css");
 const adminDashboardPath = path.join(__dirname, "admin-dashboard.js");
 
-loadLocalEnv();
 const ADMIN_USER = process.env.ADMIN_USER || "EstimAdmin";
 const ADMIN_PASS = process.env.ADMIN_PASS || "i'm_@dmin2026_ESTIM";
 
@@ -162,14 +162,14 @@ const resources = [
   withUuid({ model: getModel("AdAnnonce"), client: prisma }, {
     navigation: { name: 'Communication', icon: 'MessageCircle' },
     properties: {
-      imagePath: {
+      imageUrl: {
         label: 'Image (upload via /upload)',
         type: 'string',
       },
     },
-    listProperties: ['titre', 'imagePath', 'publishAt'],
-    showProperties: ['uuid', 'titre', 'description', 'imagePath', 'publishAt', 'campusId'],
-    editProperties: ['titre', 'description', 'imagePath', 'campusId'],
+    listProperties: ['titre', 'imageUrl', 'publishAt'],
+    showProperties: ['uuid', 'titre', 'description', 'imageUrl', 'publishAt', 'campusId'],
+    editProperties: ['titre', 'description', 'imageUrl', 'campusId'],
   }),
 ];
 
@@ -192,10 +192,16 @@ const admin = new AdminJS({
 const adminApp = express();
 
 // Nécessaire pour la session (connexion)
+const cookieSecret = process.env.ADMIN_COOKIE_SECRET || "un_secret_tres_long_et_aleatoire_a_changer";
+
 adminApp.use(session({
-  secret: 'votre-secret-tres-complique-a-changer', // A changer en production !
+  secret: cookieSecret,
   resave: false,
-  saveUninitialized: true,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production', // true en prod (HTTPS)
+  }
 }));
 
 // On génère le routeur
@@ -203,24 +209,27 @@ const router = AdminJSExpress.buildAuthenticatedRouter(
   admin,
   {
     authenticate: async (email, password) => {
+      // Chargez ces variables depuis .dev.vars ou l'environnement
+      const ADMIN_USER = process.env.ADMIN_USER || "EstimAdmin";
+      const ADMIN_PASS = process.env.ADMIN_PASS || "i'm_@dmin2026_ESTIM"; 
+      
       if (email === ADMIN_USER && password === ADMIN_PASS) {
         return { email: ADMIN_USER };
       }
       return null;
     },
-    cookiePassword: process.env.ADMIN_COOKIE_SECRET || "estim_admin_cookie_secret_2026",
+    cookiePassword: cookieSecret,
   },
   null,
   {
     resave: false,
     saveUninitialized: false,
-    secret: process.env.ADMIN_COOKIE_SECRET || "estim_admin_cookie_secret_2026",
+    secret: cookieSecret,
   }
 );
 adminApp.use(admin.options.rootPath, router);
 
 export { adminApp, admin };
-
 
 
 

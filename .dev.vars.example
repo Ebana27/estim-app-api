@@ -1,0 +1,15 @@
+# Variables d'environnement pour le développement local
+# Copiez ce fichier vers .dev.vars et remplacez les valeurs par vos vraies credentials
+
+# Base de données
+DATABASE_URL="postgresql://votre_user:votre_mot_de_passe@ep-xxxxxxxxxxxx-pooler.region.aws.neon.tech/dbname?sslmode=require"
+
+# Admin credentials (changez-les !)
+ADMIN_USER="EstimAdmin"
+ADMIN_PASS="votre_mot_de_passe_admin_sécurisé"
+
+# Secret pour les cookies de session AdminJS
+ADMIN_COOKIE_SECRET="un_secret_tres_long_et_aleatoire_pour_les_cookies"
+
+# Port du serveur local
+PORT=3000

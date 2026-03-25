@@ -1,5 +1,4 @@
 name = "estim-app-api"
 main = "src/worker.js"
-compatibility_date = "2026-02-28"
+compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat"]
-vars = { DATABASE_URL = "postgresql://neondb_owner:npg_7mKPIpy6AnsU@ep-gentle-silence-aj1gonex-pooler.c-3.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require" }
